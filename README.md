@@ -2,7 +2,7 @@
 
 Trained models that detect archaeological features, run in Julia: neural networks on lidar terrain models, among them a detector of tumuli with its Sentinel-2 soil mask, a random forest on Sentinel-2, and Enki, a classifier of tells on RGB imagery of 1 m; and the terrain model itself, made from a lidar point cloud.
 
-The package holds a port of the HRNet segmentation and Faster R-CNN object detection models of [ADAF](https://github.com/EarthObservation/adaf), the Automatic Detection of Archaeological Features tool of Čož, Corns, Curran, Kocev and Kokalj (2026), [doi:10.1016/j.jasrep.2026.105733](https://doi.org/10.1016/j.jasrep.2026.105733). Each has four models, trained on airborne laser scanning data of Ireland: all archaeology, barrows, enclosures and ringforts. The [weights](https://doi.org/10.5281/zenodo.15848663) are downloaded from Zenodo at first use, about 860 MB an HRNet model and 520 MB a Faster R-CNN model, and read with Pickle.jl without running Python.
+The package holds a port of the HRNet segmentation and Faster R-CNN object detection models of [ADAF](https://github.com/EarthObservation/adaf), the Automatic Detection of Archaeological Features tool of Čož, Corns et al. (2026), [doi:10.1016/j.jasrep.2026.105733](https://doi.org/10.1016/j.jasrep.2026.105733). Each has four models, trained on airborne laser scanning data of Ireland: all archaeology, barrows, enclosures and ringforts. The [weights](https://doi.org/10.5281/zenodo.15848663) are downloaded from Zenodo at first use, about 860 MB an HRNet model and 520 MB a Faster R-CNN model, and read with Pickle.jl without running Python.
 
 ```julia
 using ArchaeologicalDetection, Rasters, ArchGDAL
@@ -27,7 +27,7 @@ With `network = :fasterrcnn`, `adaf_weights` gives an object detection model. It
 
 ## Random Forest on Sentinel-2
 
-After Orengo and 6 coauthors (2020), [doi:10.1073/pnas.2005583117](https://doi.org/10.1073/pnas.2005583117), who found mounds in Cholistan this way. A multitemporal composite of Sentinel-2 is the mean reflectance of many scenes, each without its cloudy cells, in ten bands at 10 m. A random forest of 128 trees is trained on the cells of known sites and on cells away from them, and gives at every cell the share of its trees that vote for a site. The scenes are those of Level-2A of [Earth Search](https://element84.com/earth-search/), read without an account from Cloud-Optimised GeoTIFFs, only the cells of the area.
+After Orengo et al. (2020), [doi:10.1073/pnas.2005583117](https://doi.org/10.1073/pnas.2005583117), who found mounds in Cholistan this way. A multitemporal composite of Sentinel-2 is the mean reflectance of many scenes, each without its cloudy cells, in ten bands at 10 m. A random forest of 128 trees is trained on the cells of known sites and on cells away from them, and gives at every cell the share of its trees that vote for a site. The scenes are those of Level-2A of [Earth Search](https://element84.com/earth-search/), read without an account from Cloud-Optimised GeoTIFFs, only the cells of the area.
 
 ```julia
 using ArchaeologicalDetection, Rasters, ArchGDAL
@@ -52,7 +52,7 @@ found = forest_features(probability; threshold = 0.55)
 
 ## Tumuli of North-Western Iberia
 
-The tumulus detector of Berganzo-Besga, Orengo, Lumbreras, Carrero-Pazos, Fonte and Vilas-Estévez (2021), [doi:10.3390/rs13204181](https://doi.org/10.3390/rs13204181), which found 10,527 tumuli in Galicia. It is a YOLOv3 network of Darknet, trained on the burial mounds of Galicia and northern Portugal in the Multi-Scale Relief Model of Orengo and Petrie (2018), [doi:10.1002/esp.4317](https://doi.org/10.1002/esp.4317), computed from the Xunta de Galicia's 1 m terrain model (`MDT_1m_h50`).
+The tumulus detector of Berganzo-Besga et al. (2021), [doi:10.3390/rs13204181](https://doi.org/10.3390/rs13204181), which found 10,527 tumuli in Galicia. It is a YOLOv3 network of Darknet, trained on the burial mounds of Galicia and northern Portugal in the Multi-Scale Relief Model of Orengo and Petrie (2018), [doi:10.1002/esp.4317](https://doi.org/10.1002/esp.4317), computed from the Xunta de Galicia's 1 m terrain model (`MDT_1m_h50`).
 
 Its weights, about 246 MB, are downloaded at first use from the authors' link and checked by their SHA-256. The network's configuration comes from a fixed commit of the authors' repository. Darknet's files are read in Julia, and the network runs with NNlib.jl.
 
@@ -124,7 +124,7 @@ found = enki_features(probability; share = 0.1)  # the tenth of the cells of hig
 
 ## Terrain Model from a Point Cloud
 
-A bare-earth terrain model made from the points of a lidar survey. [PDAL](https://pdal.io), through PDAL_jll, reads LAS and LAZ files, local or on the web, and COPC files over the web, only the part within an area, and gathers them into one LAZ file, which LazIO.jl reads into Julia. The ground is kept as the survey classified it, classes 2 and 8, or found again with the progressive morphological filter of Zhang, Chen, Whitman, Shyu, Yan and Zhang (2003), [doi:10.1109/TGRS.2003.810682](https://doi.org/10.1109/TGRS.2003.810682), or the simple morphological filter of Pingel, Clarke and McBride (2013), [doi:10.1016/j.isprsjprs.2012.12.002](https://doi.org/10.1016/j.isprsjprs.2012.12.002), both of Geomorphometry.jl. The cells without ground are filled by inverse distance weighting from the nearest cells with ground, up to a distance, and the ground points of each cell are counted, so that what was filled shows.
+A bare-earth terrain model made from the points of a lidar survey. [PDAL](https://pdal.io), through PDAL_jll, reads LAS and LAZ files, local or on the web, and COPC files over the web, only the part within an area, and gathers them into one LAZ file, which LazIO.jl reads into Julia. The ground is kept as the survey classified it, classes 2 and 8, or found again with the progressive morphological filter of Zhang et al. (2003), [doi:10.1109/TGRS.2003.810682](https://doi.org/10.1109/TGRS.2003.810682), or the simple morphological filter of Pingel, Clarke and McBride (2013), [doi:10.1016/j.isprsjprs.2012.12.002](https://doi.org/10.1016/j.isprsjprs.2012.12.002), both of Geomorphometry.jl. The cells without ground are filled by inverse distance weighting from the nearest cells with ground, up to a distance, and the ground points of each cell are counted, so that what was filled shows.
 
 PDAL_jll and LazIO.jl are not installed with the package, since every PDAL_jll from 2.9 on is built on an older GDAL than Rasters.jl and ArchGDAL.jl may use: install them, and load them, for `point_cloud_summary`, `fetch_points` and `read_points`.
 

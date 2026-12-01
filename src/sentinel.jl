@@ -7,7 +7,7 @@
 
 const EARTH_SEARCH = "https://earth-search.aws.element84.com/v1/search"
 
-"""The bands of the composite, as Orengo and 6 coauthors (2020) took them: B2, B3, B4, B5, B6, B7, B8, B8A, B11 and B12,
+"""The bands of the composite, as Orengo et al. (2020) took them: B2, B3, B4, B5, B6, B7, B8, B8A, B11 and B12,
 by their names in Earth Search."""
 const SENTINEL_BANDS = ("blue", "green", "red", "rededge1", "rededge2", "rededge3", "nir", "nir08", "swir16", "swir22")
 
@@ -109,7 +109,7 @@ function site_cells end
 """
     forest_model(features, sites, cellsize; trees = 128, negatives = 10, distance = 500, seed = 1)
 
-A random forest of `trees` trees (128 in Orengo and 6 coauthors, 2020), trained to tell the cells of known sites from
+A random forest of `trees` trees (128 in Orengo et al., 2020), trained to tell the cells of known sites from
 the rest: `features` is an array of cells by bands (as the composite of [`sentinel_composite`](@ref)),
 `sites` a matrix of the same cells, true at the known sites (see [`site_cells`](@ref)), and `cellsize` the width of a
 cell in metres. Every cell of a site is a positive; `negatives` times as many cells, drawn at random at least `distance`
@@ -163,7 +163,7 @@ end
     forest_features(probability, cellsize; threshold = 0.55, min_area = 0, min_roundness = 0)
 
 The features of the probability map of a random forest (see [`forest_probability`](@ref)): the cells of probability
-at least `threshold` (0.55 in Orengo and 6 coauthors, 2020) joined into regions through the sides of the cells, each with
+at least `threshold` (0.55 in Orengo et al., 2020) joined into regions through the sides of the cells, each with
 its `id`, the position `i`, `j` of its centre, its `area`, its `roundness` and its highest `probability`, as
 [`adaf_features`](@ref) measures them, those of area up to `min_area` or roundness up to `min_roundness` left out.
 Returns `candidates` and `labels`, their cells.

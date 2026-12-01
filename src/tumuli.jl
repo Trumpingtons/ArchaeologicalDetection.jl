@@ -1,4 +1,4 @@
-# The tumulus detector of Berganzo-Besga, Orengo, Lumbreras, Carrero-Pazos, Fonte and Vilas-Estévez (2021), applied
+# The tumulus detector of Berganzo-Besga et al. (2021), applied
 # as they applied it to Galicia: a YOLOv3 network of Darknet (Redmon and Farhadi 2018), trained on tumuli of
 # north-western Iberia, reads tiles of 1024 cells of the Multi-Scale Relief Model of a 1 m lidar terrain model (Orengo
 # and Petrie 2018), set to 0 where a random forest of a multitemporal Sentinel-2 composite finds no soil fit for
@@ -12,7 +12,7 @@ const TUMULI_CFG = "https://raw.githubusercontent.com/iberganzo/darknet/78a53091
 """
 	tumuli_weights(folder)
 
-The file of the trained tumulus detector of Berganzo-Besga and 5 coauthors (2021), `yolov3-custom_last.weights`
+The file of the trained tumulus detector of Berganzo-Besga et al. (2021), `yolov3-custom_last.weights`
 (Darknet's format, about 246 MB), downloaded once from the authors' MEGA link to `folder/tumuli`, decrypted, checked
 and returned from there later; the network's configuration, `yolov3-custom-detection.cfg`, from the authors' Darknet
 repository, is kept beside it.
@@ -49,7 +49,7 @@ end
 """
 	tumuli_model(path)
 
-The tumulus detector of Berganzo-Besga and 5 coauthors (2021), a YOLOv3 network of Darknet reading tiles of 1024
+The tumulus detector of Berganzo-Besga et al. (2021), a YOLOv3 network of Darknet reading tiles of 1024
 cells and one channel, from its weights at `path` (see [`tumuli_weights`](@ref)) and the configuration beside them.
 """
 tumuli_model(path::AbstractString) = darknet_model(joinpath(dirname(path), "yolov3-custom-detection.cfg"), path)
@@ -57,7 +57,7 @@ tumuli_model(path::AbstractString) = darknet_model(joinpath(dirname(path), "yolo
 """
 	msrm(z, cellsize; fmin = 1, fmax = 19, x = 2)
 
-The Multi-Scale Relief Model of the terrain model `z` (Orengo and Petrie 2018), as Berganzo-Besga and 5 coauthors
+The Multi-Scale Relief Model of the terrain model `z` (Orengo and Petrie 2018), as Berganzo-Besga et al.
 (2021) computed it in Earth Engine: the mean of the differences between successive mean filters over squares of
 radius `k^x` cells, `k` from `i` to `n`, which the smallest and largest features sought, `fmin` and `fmax` metres, set
 with the cell size, rounded to the millimetre. The mean of those differences is the first surface less the last over
@@ -101,7 +101,7 @@ end
 
 The tumuli the detector `model` (see [`tumuli_model`](@ref)) finds in `image` (see [`tumuli_input`](@ref)), read in
 tiles of 1024 cells from its north-west corner, as the authors cut their terrain model, the image beyond the last tile
-filled with 0: the boxes of similarity above `threshold` (25% in Berganzo-Besga and 5 coauthors, 2021), those that
+filled with 0: the boxes of similarity above `threshold` (25% in Berganzo-Besga et al., 2021), those that
 overlap a more similar box of the same tile by more than `overlap` left out, as Darknet leaves them out. Each box has
 the position `i`, `j` of its centre and its width `w` and height `h`, in cells of `image`, and its `similarity`.
 """
@@ -126,7 +126,7 @@ const TUMULI_SOIL_FILE = joinpath(@__DIR__, "..", "data", "tumuli_soil.csv")
 """
 	tumuli_soil_cells()
 
-The training cells of the soil mask of Berganzo-Besga and 5 coauthors (2021): the cells of 10 m inside their 19
+The training cells of the soil mask of Berganzo-Besga et al. (2021): the cells of 10 m inside their 19
 polygons of soil fit for tumuli (class 1) and 13 of other land cover, such as rock outcrops, towns and water (class 0),
 in Galicia, with the mean reflectance of each band of [`SENTINEL_BANDS`](@ref) in the Sentinel-2 Level-2A scenes of
 Earth Search from the first, in November 2016, to 5 June 2020, the end of the authors' period, under 20% cloud, each
@@ -144,7 +144,7 @@ end
 """
 	tumuli_soil_model(; trees = 128, seed = 1)
 
-The random forest of the soil mask of Berganzo-Besga and 5 coauthors (2021), trained on their cells (see
+The random forest of the soil mask of Berganzo-Besga et al. (2021), trained on their cells (see
 [`tumuli_soil_cells`](@ref)): `trees` trees, as in Earth Engine's random forest of 128 trees, each taking half the cells,
 drawn with replacement, and the square root of the number of bands at each split, as Earth Engine does by default.
 """

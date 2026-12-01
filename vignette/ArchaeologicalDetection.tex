@@ -64,7 +64,7 @@
    for Enki as published.}
 
 \nmsection{The models}
-\nmcite{coz2026}{Čož, Corns, Curran, Kocev and Kokalj (2026)} trained neural networks to find enclosures, ringforts and
+\nmcite{coz2026}{Čož, Corns et al. (2026)} trained neural networks to find enclosures, ringforts and
 barrows in airborne laser scanning data of Ireland, labelled by experts, at cells of 0.5 m, and made them available in
 ADAF. \nmcite{kostovska2025}{Kostovska, Kocev, Čož, Kokalj, Curran and Corns (2025)} published the weights: four models
 for semantic segmentation, which give the probability that each cell belongs to a feature, and four for object
@@ -97,7 +97,7 @@ found.candidates
 \nmsection{The HRNet port}
 ADAF builds its segmentation network with AiTLAS
 (\nmcite{dimitrovski2023}{Dimitrovski, Kitanovski, Panov, Kostovska, Simidjievski and Kocev, 2023}): a High-Resolution
-Network (\nmcite{wang2021}{Wang and 11 coauthors, 2021}) with 48 channels in its finest branch, as PyTorch Image Models
+Network (\nmcite{wang2021}{Wang et al., 2021}) with 48 channels in its finest branch, as PyTorch Image Models
 defines it (\nmcite{wightman2019}{Wightman, 2019}), under a head of AiTLAS's own. The port writes both with the
 convolutions of NNlib.jl.
 \begin{itemize}
@@ -134,7 +134,7 @@ background.
 \end{itemize}
 
 \nmsection{The random forest on Sentinel-2}
-\nmcite{orengo2020}{Orengo, Conesa, Garcia-Molsosa, Lobo, Green, Madella and Petrie (2020)} found hundreds of mounded
+\nmcite{orengo2020}{Orengo et al. (2020)} found hundreds of mounded
 Indus settlements in Cholistan with a random forest (\nmcite{breiman2001}{Breiman, 2001}) trained in Earth Engine on
 mounds already known, in a composite of the mean of thousands of Sentinel-1 and Sentinel-2 scenes. The package makes
 the Sentinel-2 part of such a composite and trains the forest in Julia; unlike the networks, the model is trained
