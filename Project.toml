@@ -1,7 +1,7 @@
 name = "ArchaeologicalDetection"
 uuid = "e4fab08a-9b87-475a-9a68-5d77bd0061a8"
 authors = ["Antonio Saragga Seabra"]
-version = "0.2.5"
+version = "0.2.6"
 
 [deps]
 Base64 = "2a0f44e3-6c83-55bd-87e4-b1978d98bd5f"
@@ -48,7 +48,7 @@ Pickle = "0.3"
 Random = "1"
 Rasters = "0.14, 0.15"
 SHA = "0.7, 1"
-SmartRegions = "0.3.2"
+SmartRegions = "0.3.2, 0.4"
 Statistics = "1"
 ZipArchives = "2"
 julia = "1.10"
