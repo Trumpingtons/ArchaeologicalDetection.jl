@@ -19,6 +19,28 @@
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
 
+% Code keeps Latin Modern Mono, all but its caret, which is flat: the caret of Inconsolata, in Latin Modern Mono's width,
+% wherever a ^ is typeset in the typewriter font (code blocks, \texttt, \verb); math and other fonts keep theirs.
+% XeTeX (Tectonic) only; the same as Pollis's docs/code_caret.tex.
+\ifdefined\XeTeXinterchartoks
+\usepackage{fontspec}
+\newfontfamily\codecaretfont{Inconsolatazi4-Regular.otf}
+\makeatletter
+\newXeTeXintercharclass\codecaretclass
+\XeTeXcharclass`\^=\codecaretclass
+\newcommand{\codecaret@begin}{\ifx\f@family\ttdefault
+  \begingroup\def\codecaret@open{}\dimen@=\fontcharwd\font`0\codecaretfont
+  \advance\dimen@-\fontcharwd\font`\^\kern.5\dimen@\fi}
+\newcommand{\codecaret@end}{\ifdefined\codecaret@open\kern.5\dimen@\endgroup\fi}
+\XeTeXinterchartoks 0 \codecaretclass = {\codecaret@begin}
+\XeTeXinterchartoks 4095 \codecaretclass = {\codecaret@begin}
+\XeTeXinterchartoks \codecaretclass 0 = {\codecaret@end}
+\XeTeXinterchartoks \codecaretclass 4095 = {\codecaret@end}
+\XeTeXinterchartoks \codecaretclass \codecaretclass = {\codecaret@end\codecaret@begin}
+\makeatother
+\XeTeXinterchartokenstate=1
+\fi
+
 % ---------------------------------------------------------------- colours (as in the brochure)
 \definecolor{navy}{HTML}{1C3A5E}
 \definecolor{pblue}{HTML}{3B78B5}
