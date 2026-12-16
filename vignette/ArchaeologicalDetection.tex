@@ -16,6 +16,8 @@
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 
+\setcounter{secnumdepth}{0}
+
 \begin{document}
 \emergencystretch=3em
 
@@ -39,7 +41,7 @@
   for Enki as published.}
 \end{factsheet}
 
-\section*{The models}
+\section{The models}
 \nmcite{coz2026}{Čož, Corns et al. (2026)} trained neural networks to find enclosures, ringforts and
 barrows in airborne laser scanning data of Ireland, labelled by experts, at cells of 0.5 m, and made them available in
 ADAF. \nmcite{kostovska2025}{Kostovska, Kocev, Čož, Kokalj, Curran and Corns (2025)} published the weights: four models
@@ -47,7 +49,7 @@ for semantic segmentation, which give the probability that each cell belongs to 
 detection, which give boxes with scores. This package runs all eight. A trained model recognises
 forms like those it was shown, so what it finds elsewhere are places to check.
 
-\section*{From a terrain model to features}
+\section{From a terrain model to features}
 \begin{valuetable}{@{}P{25mm} P{36mm} L@{}}
 Step & Function & What it computes \\ \midrule
 Weights & \fn{adaf\_weights} & The file of one of the eight models, 520 to 860 MB, downloaded once from Zenodo \\
@@ -58,7 +60,7 @@ Probability & \fn{adaf\_probability} & The network on tiles of 1024 by 1024 cell
 Features & \fn{adaf\_features} & The cells with a probability of at least the threshold, without the 8 cells along the edges of each tile (none for Faster R-CNN, with \texttt{margin = 0}), joined through their sides; each feature's area, roundness and highest probability, and the filters on area and roundness \\
 \end{valuetable}
 
-\subsection*{Use}
+\subsection{Use}
 {\small\begin{verbatim}
 using ArchaeologicalDetection, Rasters, ArchGDAL
 
@@ -70,7 +72,7 @@ found.candidates
 \end{verbatim}
 }
 
-\section*{The HRNet port}
+\section{The HRNet port}
 ADAF builds its segmentation network with AiTLAS
 (\nmcite{dimitrovski2023}{Dimitrovski, Kitanovski, Panov, Kostovska, Simidjievski and Kocev, 2023}): a High-Resolution
 Network (\nmcite{wang2021}{Wang et al., 2021}) with 48 channels in its finest branch, as PyTorch Image Models
@@ -91,7 +93,7 @@ convolutions of NNlib.jl.
   without aligning the corners.
 \end{itemize}
 
-\section*{The Faster R-CNN port}
+\section{The Faster R-CNN port}
 ADAF's object detection models are torchvision's improved Faster R-CNN (\nmcite{ren2017}{Ren, He, Girshick and Sun,
 2017}): a ResNet-50 (\nmcite{he2016}{He, Zhang, Ren and Sun, 2016}) under a feature pyramid
 (\nmcite{lin2017}{Lin, Dollár, Girshick, He, Hariharan and Belongie, 2017}), with two classes, the feature and the
@@ -109,7 +111,7 @@ background.
   to whole cells as ADAF rounds them, so the cells at or above a threshold are those of the boxes ADAF keeps.
 \end{itemize}
 
-\section*{The random forest on Sentinel-2}
+\section{The random forest on Sentinel-2}
 \nmcite{orengo2020}{Orengo et al. (2020)} found hundreds of mounded
 Indus settlements in Cholistan with a random forest (\nmcite{breiman2001}{Breiman, 2001}) trained in Earth Engine on
 mounds already known, in a composite of the mean of thousands of Sentinel-1 and Sentinel-2 scenes. The package makes
@@ -135,7 +137,7 @@ each time, on the known sites of the area.
   three.
 \end{itemize}
 
-\subsection*{Use}
+\subsection{Use}
 {\small\begin{verbatim}
 scenes = sentinel_scenes(box; years = 2023:2025, cloud = 30)
 composite = sentinel_composite(scenes, box; path = "composite.tif")
@@ -146,7 +148,7 @@ found = forest_features(probability; threshold = 0.55)
 \end{verbatim}
 }
 
-\section*{The Enki port}
+\section{The Enki port}
 \nmcite{rosati2025b}{Rosati (2025b)} trained Enki to tell images of cells of about 350 by 350 m that hold a tell or a
 mound-like feature of the Ancient Near East from images that do not, on more than 21,500 images cut from Google and
 Bing imagery (\nmcite{rosati2025a}{Rosati, 2025a}). Its network is EfficientNet-B0 (\nmcite{tan2019}{Tan and Le,
@@ -178,7 +180,7 @@ Bing imagery (\nmcite{rosati2025a}{Rosati, 2025a}). Its network is EfficientNet-
   0.99 (see below).
 \end{itemize}
 
-\subsection*{Use}
+\subsection{Use}
 {\small\begin{verbatim}
 using ArchaeologicalDetection, Rasters, ArchGDAL
 
@@ -196,7 +198,7 @@ found = enki_features(probability; share = 0.1)
 \end{verbatim}
 }
 
-\section*{How it was checked}
+\section{How it was checked}
 A port is faithful when it gives what the original network gives on the same input. On 22 November 2026 the HRNet
 was run in Julia and in PyTorch on one tile, and on 23 November 2026 the Faster R-CNN in Julia and in torchvision on
 the same tile, and Enki in Julia and in Keras on eight images. On the same day Enki was trained again on known sites of one half of
@@ -228,7 +230,7 @@ Largest absolute difference in score & \multicolumn{2}{r@{}}{$5\times10^{-6}$} \
 Boxes rounded to whole cells, as ADAF rounds them & \multicolumn{2}{r@{}}{the same three} \\
 \end{valuetable}
 
-\subsection*{Enki against Keras}
+\subsection{Enki against Keras}
 \begin{valuetable}{@{}P{25mm} L@{}}
  & The comparison \\ \midrule
 Data & Eight images of 350 by 350 pixels of Enki's validation set (\nmcite{rosati2025a}{Rosati, 2025a}): the first four, by name, of its tells in agricultural areas, and the first four of its negatives \\
@@ -254,7 +256,7 @@ Largest absolute difference in the 1,280 averaged channels & \multicolumn{2}{r@{
 Largest averaged channel, in absolute value & \multicolumn{2}{r@{}}{1.89} \\
 \end{valuetable}
 
-\subsection*{Enki trained again on known sites}
+\subsection{Enki trained again on known sites}
 Enki was trained on tells of arid ground; the terps of the north of the Netherlands, mounds raised against the sea on
 wet, green land, are far from that ground. The protected monuments of an area of Groningen were split at a column of
 cells into a western and an eastern half, with about as many in each. \fn{enki\_finetune} was trained on the
@@ -289,7 +291,7 @@ as many cells; on the east, at 2.9\%, training again finds 0.167 to 0.204, again
 0.99 or more to 29 cells of the eastern half and 52 of the western, Enki trained again to none and to one, which is why \fn{enki\_features} takes a share for it. The
 epoch with the lowest loss on the images kept out was the fifteenth, the last, in every training.
 
-\subsection*{What the check does not cover}
+\subsection{What the check does not cover}
 \begin{itemize}
 \item \textbf{The other three models.} Barrows, enclosures and ringforts were not compared, for either network.
 \item \textbf{The input image.} Both networks read the image computed in Julia, which was not compared with the image
@@ -308,7 +310,7 @@ epoch with the lowest loss on the images kept out was the fifteenth, the last, i
   how well the models detect archaeology, and it does not replicate the evaluations of ADAF's article or of Enki.
 \end{itemize}
 
-\section*{References}
+\section{References}
 {\footnotesize\raggedright\setlength{\parskip}{1pt}
 \nmref{bmn2026}{Beeldmateriaal Nederland (2026). Luchtfoto Actueel Ortho 25 cm RGB. Dataset, served by PDOK. \href{https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0}{\color{pblue}service.pdok.nl/hwh/luchtfotorgb}}
 \nmref{breiman2001}{Breiman, L. (2001). Random forests. \emph{Machine Learning}, 45(1), 5--32. \nmdoi{10.1023/A:1010933404324}}
